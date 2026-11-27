@@ -1,0 +1,162 @@
+{
+  "name": "super-suite",
+  "version": "1.0.4",
+  "description": "Nine productivity and safety mods in one plugin: Blast Radius, Collision Guard, Cache Keeper, Context Health, Auto Handoff, Plan Progress, Next Steps, Prompt Enhancer, Assumption Tracker and Self-Critique.",
+  "author": { "name": "Hoagn" },
+  "license": "MIT",
+  "keywords": ["safety", "context", "cache", "handoff", "progress", "critique", "assumptions", "prompt"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "blastRadius": {
+      "type": "boolean",
+      "title": "Blast Radius",
+      "description": "Confirm destructive shell, git force-push, bulk overwrites and important-file overwrites before they run.",
+      "default": true
+    },
+    "collisionGuard": {
+      "type": "boolean",
+      "title": "Collision Guard",
+      "description": "Warn before writing a file another Claude session changed recently.",
+      "default": true
+    },
+    "collisionWindowMinutes": {
+      "type": "number",
+      "title": "Collision window (minutes)",
+      "description": "How recent another session's write must be to count as a collision.",
+      "default": 30,
+      "min": 1,
+      "max": 1440
+    },
+    "bulkWriteThreshold": {
+      "type": "number",
+      "title": "Bulk overwrite threshold",
+      "description": "Existing files overwritten in one turn before Blast Radius asks.",
+      "default": 5,
+      "min": 1,
+      "max": 100
+    },
+    "cacheKeeper": {
+      "type": "boolean",
+      "title": "Cache Keeper",
+      "description": "Track prompt-cache warmth and warn before it expires.",
+      "default": true
+    },
+    "cacheTtl": {
+      "type": "string",
+      "title": "Prompt-cache TTL",
+      "description": "auto: use the TTL the engine reports or one observed from cache hits; otherwise show cache age only.",
+      "default": "auto",
+      "options": ["auto", "5m", "1h"]
+    },
+    "cacheWarnMinutes1h": {
+      "type": "number",
+      "title": "Cache warning lead, 1h TTL (minutes)",
+      "description": "Minutes before a one-hour cache expires to warn.",
+      "default": 5,
+      "min": 1,
+      "max": 30
+    },
+    "cacheWarnSeconds5m": {
+      "type": "number",
+      "title": "Cache warning lead, 5m TTL (seconds)",
+      "description": "Seconds before a five-minute cache expires to warn.",
+      "default": 60,
+      "min": 10,
+      "max": 180
+    },
+    "contextHealth": {
+      "type": "boolean",
+      "title": "Context Health",
+      "description": "Warn as the context window fills and recommend a handoff.",
+      "default": true
+    },
+    "contextWarnPercent": {
+      "type": "number",
+      "title": "Context early warning (%)",
+      "description": "Context fill that raises the early warning.",
+      "default": 45,
+      "min": 5,
+      "max": 99
+    },
+    "contextHandoffPercent": {
+      "type": "number",
+      "title": "Context handoff recommendation (%)",
+      "description": "Context fill at which a handoff is recommended.",
+      "default": 50,
+      "min": 5,
+      "max": 99
+    },
+    "autoHandoff": {
+      "type": "boolean",
+      "title": "Auto Handoff",
+      "description": "Show the Handoff button and /autohandoff, which write a handoff so a new session can carry on the work.",
+      "default": true
+    },
+    "planProgress": {
+      "type": "boolean",
+      "title": "Plan Progress",
+      "description": "Show the Audit, Research, Plan, Build tracker and the host's task list progress.",
+      "default": true
+    },
+    "nextSteps": {
+      "type": "string",
+      "title": "Next Steps",
+      "description": "auto: show after substantive turns unless the host already shows its own next-step box; always; off.",
+      "default": "auto",
+      "options": ["auto", "always", "off"]
+    },
+    "promptEnhancer": {
+      "type": "boolean",
+      "title": "Prompt Enhancer",
+      "description": "Enable /enhance and the Enhance action.",
+      "default": true
+    },
+    "assumptionTracker": {
+      "type": "boolean",
+      "title": "Assumption Tracker",
+      "description": "Let Claude record meaningful assumptions for you to approve, reject or revise.",
+      "default": true
+    },
+    "selfCritique": {
+      "type": "boolean",
+      "title": "Self-Critique",
+      "description": "Enable /critique and the Critique action.",
+      "default": true
+    },
+    "assistModel": {
+      "type": "string",
+      "title": "Model for Enhance",
+      "description": "Model used by the prompt enhancer (Critique, Handoff and Next Steps fork the session's own model).",
+      "default": "sonnet",
+      "options": ["haiku", "sonnet", "opus"]
+    },
+    "modelCalls": {
+      "type": "string",
+      "title": "Model-call optimization",
+      "description": "balanced: Next Steps may fork the session model while the cache is warm; minimal: Next Steps never calls a model.",
+      "default": "balanced",
+      "options": ["balanced", "minimal"]
+    },
+    "uiMode": {
+      "type": "string",
+      "title": "Interface density",
+      "description": "compact: two-line band; expanded: three-line band with labels.",
+      "default": "compact",
+      "options": ["compact", "expanded"]
+    },
+    "dataRetentionDays": {
+      "type": "number",
+      "title": "Keep old data (days)",
+      "description": "Session snapshots, Collision Guard records and old handoffs older than this go to the trash, at most once a day. 0 keeps everything.",
+      "default": 30,
+      "min": 0,
+      "max": 365
+    },
+    "completionSound": {
+      "type": "boolean",
+      "title": "Completion sound",
+      "description": "Play a short sound when a substantive turn completes (macOS only; other platforms have no player).",
+      "default": false
+    }
+  }
+}
